@@ -127,6 +127,7 @@
               <a href="/" class="logo foot-logo"><img src="/assets/logo.png" alt="" class="logo-img"><span>Stradi<b>Fans</b></span></a>
               <p>Web fan no oficial. No la gestiona Stradi. Hecha con cariño por ${authorLink}.</p>
               ${S.authorUrl ? `<a class="foot-portfolio" href="${S.authorUrl}" target="_blank" rel="noopener">¿Quién ha hecho esta web? Mira mi portfolio <span aria-hidden="true">&#8599;</span></a>` : ""}
+              <a class="foot-portfolio" href="/cumple/">Mensajes del chat para Stradi <span aria-hidden="true">&#8594;</span></a>
             </div>
             <div class="foot-legal">
               <p>© ${new Date().getFullYear()} · No afiliada a Twitch, iRacing ni Le Mans Ultimate.</p>
@@ -298,6 +299,7 @@
       if (!isToday && target < now) target = new Date(now.getFullYear() + 1, b.month - 1, b.day);
       const age = target.getFullYear() - b.year;
       const ms = target - now;
+      const since = Math.floor((now - new Date(now.getFullYear(), b.month - 1, b.day)) / 86400000); // days since this year's birthday
 
       if (isToday) {
         bday.hidden = false;
@@ -315,6 +317,10 @@
             seg(pad(Math.floor((ms % 3600000) / 60000)), "m") +
             seg(pad(Math.floor((ms % 60000) / 1000)), "s") +
           `</span><a class="bday-link" href="/cumple/">Mensajes del chat &#8599;</a>`;
+      } else if (since >= 1 && since < 7) { // a week of thanks after the birthday, then it goes away
+        bday.hidden = false;
+        bday.classList.remove("is-today");
+        bday.innerHTML = `<svg class="px-ico bday-cake" width="22" height="22" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h1v1h-1zM6 2h2v1h-2zM7 3h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM1 6h13v1h-13zM1 7h1v1h-1zM13 7h1v1h-1zM1 8h2v1h-2zM4 8h2v1h-2zM7 8h2v1h-2zM10 8h2v1h-2zM13 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h2v1h-2zM1 10h1v1h-1zM13 10h1v1h-1zM1 11h13v1h-13zM0 12h1v1h-1zM14 12h1v1h-1zM0 13h15v1h-15z"/></svg><span>¡Gracias por vuestros mensajes, Stradi!</span><span class="bday-age">${now.getFullYear() - b.year}</span><span>años · el muro sigue abierto</span><a class="bday-link" href="/cumple/">Ver los mensajes &#8599;</a>`;
       } else {
         bday.hidden = true;
       }

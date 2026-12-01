@@ -3,10 +3,14 @@
   const S = window.SITE, C = window.StradiChat, $ = (id) => document.getElementById(id);
   if (!$("wall")) return;
   const esc = C.esc, key = window.SF_ADMIN_KEY;
+  const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const headers = key ? { "x-admin-key": key } : {};
   const b = S.birthday, now = new Date();
   const age = now.getFullYear() - b.year; // the age he turns this year
-  $("wallTitle").textContent = `¡Feliz ${age}, Stradi!`;
+  const bdayEnd = new Date(now.getFullYear(), b.month - 1, b.day, 23, 59, 59);
+  const afterBday = now > bdayEnd; // once the birthday has passed the wall becomes the archive of its messages
+  $("wallTitle").textContent = afterBday ? "Mensajes para Stradi" : `¡Feliz ${age}, Stradi!`;
+  if (afterBday) $("wallSub").textContent = `Su cumpleaños fue el ${b.day} de ${MONTHS[b.month - 1]}. Estos son los mensajes que le dejó el chat.`;
 
   const avatars = {};
   const COLORS = ["#ea6f18", "#009bfe", "#c04cf0", "#2bd96b", "#ffd200"];
