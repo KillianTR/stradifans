@@ -1079,14 +1079,14 @@ a.pv-case:hover .pv-card { animation: slide .6s ease-in-out infinite alternate; 
 .wall-admin-note { color: var(--muted); font-size: 13px; }
 .wall-total { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin: 26px 0 16px; }
 .wall { columns: 3 300px; column-gap: 22px; }
-.wall-card { break-inside: avoid; margin: 0 0 22px; padding: 18px 20px 20px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c);
+.wall-card { min-width: 0; overflow: hidden; overflow-wrap: anywhere; break-inside: avoid; margin: 0 0 22px; padding: 18px 20px 20px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c);
   transform: rotate(var(--tilt)); box-shadow: 0 10px 26px rgba(0,0,0,.35); transition: transform .2s; position: relative; }
 .wall-card:hover { transform: rotate(0) scale(1.02); }
 .wall-card::before { content: "\201D"; position: absolute; right: 14px; bottom: -30px; font: 900 70px/1 "Titillium Web", sans-serif; color: var(--c); opacity: .35; }
 .wall-card header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .wall-av { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 .wall-card header b { font-size: 16px; }
-.wall-card p { font-size: 17px; line-height: 1.5; white-space: pre-line; }
+.wall-card p { font-size: 17px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
 .wall-del { margin-left: auto; background: none; border: 1px solid var(--line); color: var(--muted); width: 26px; height: 26px; cursor: pointer; font-size: 16px; position: relative; z-index: 1; }
 .wall-del:hover { color: #ff3b30; border-color: #ff3b30; }
 .wall-mine { margin: 26px 0; max-width: 680px; }
