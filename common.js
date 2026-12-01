@@ -12,6 +12,7 @@
     { href: "/baul/", label: "Baúl" },
     { href: "/setup/", label: "Setup" },
     { href: "/faq/", label: "FAQ" },
+    { href: "/cumple/", label: "Cumple" },
     { href: "/perfil/", label: "Perfil" }
   ];
   const path = location.pathname.replace(/index\.html$/, "");
