@@ -6,7 +6,7 @@
    ========================================================================== */
 
 window.SITE = {
-  version: "1.38.1",
+  version: "1.38.2",
   author: "KillianTR",
   authorUrl: "https://killiantr.vercel.app",
   authorX: "VznumR6", // X/Twitter handle shown in the footer (e.g. "KillianTR"); empty = link to authorUrl
@@ -556,7 +556,8 @@ window.SITE = {
     "RacyColorfulWrenAMPEnergyCherry-ilHoofy6sd3G2RR0",
     "CrazyObliviousBadgerHassanChop-YYLDgZ4gdXH5H4M6",
     "DirtyPoorPoultryDAESuppy-rLtd9bOu_9-ZgC8x",
-    "AssiduousDignifiedShrimpPMSTwin-NzK1L-doXA-qMDG-"
+    "AssiduousDignifiedShrimpPMSTwin-NzK1L-doXA-qMDG-",
+    "BeautifulAnnoyingKeyboardM4xHeh-BfmrCzYZ8YoV6iGY"
   ],
 
   /* Clip roulette tiers (by view count). Odds are in % and must add up to 100. */
