@@ -6,7 +6,7 @@
    ========================================================================== */
 
 window.SITE = {
-  version: "1.38.2",
+  version: "1.38.3",
   author: "KillianTR",
   authorUrl: "https://killiantr.vercel.app",
   authorX: "VznumR6", // X/Twitter handle shown in the footer (e.g. "KillianTR"); empty = link to authorUrl
@@ -296,7 +296,10 @@ window.SITE = {
     "Valdeon86 me dijo gas a tope.",
     "Era un paid actor que no se sabía el guion.",
     "Es lunes. Salía último a propósito.",
-    "Los SRP no han hecho ESREEEPEEEE a tiempo."
+    "Los SRP no han hecho ESREEEPEEEE a tiempo.",
+    "He pisado un charco... He pisado un charco...He pisado un charco tio!",
+    "Fuera de coñas, mi coche está tocado, tiene daños, que tenía 25s de opcionales",
+    "Hacemos este offtrack pero es por ruedas frías"
   ],
 
   /* Soundboard: put mp3 files in /sounds. Only sounds with a "file" are shown. "key": keyboard shortcut. */
