@@ -33,6 +33,7 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 2 2 6v14h5v3h3l3-3h4l5-5V2zm16 12-3 3h-5l-3 3v-3H5V4h15zM16 7h2v6h-2zm-5 0h2v6h-2z"/></svg><span>Entrar</span>
             </a>
           </div>
+          <button class="snow-btn" id="snowBtn" type="button" hidden><svg class="px-ico" width="18" height="18" viewBox="0 0 15 15" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h1v13h-1zM1 7h13v1h-13zM3 3h1v1h-1zM4 4h1v1h-1zM5 5h1v1h-1zM9 9h1v1h-1zM10 10h1v1h-1zM11 11h1v1h-1zM11 3h1v1h-1zM10 4h1v1h-1zM9 5h1v1h-1zM5 9h1v1h-1zM4 10h1v1h-1zM3 11h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM2 6h1v1h-1zM2 8h1v1h-1zM12 6h1v1h-1zM12 8h1v1h-1z"/></svg></button>
           <a class="live-badge" id="liveBadge" href="https://www.twitch.tv/${S.twitchUser}" target="_blank" rel="noopener">
             <span class="dot"></span><span id="liveBadgeText">Comprobando...</span>
           </a>
@@ -327,5 +328,82 @@
     };
     tick();
     setInterval(tick, 1000);
+  }
+
+  /* ---------- Christmas: falling snow and a snow drift at the bottom of the footer ----------
+     On every year from 1 December to 6 January (the visitor's local date, until the end of the 6th).
+     The visitor can switch it off with the snowflake button; the choice is remembered in this browser. */
+  const christmasTime = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+  if (christmasTime()) {
+    const KEY = "sf_snow";
+    const wanted = () => { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } };
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let canvas = null, stop = null, cap = null;
+
+    const startSnow = () => {
+      if (canvas || calm) return;
+      canvas = document.createElement("canvas");
+      canvas.className = "snow"; canvas.setAttribute("aria-hidden", "true");
+      document.body.appendChild(canvas);
+      const x = canvas.getContext("2d");
+      let w = 0, h = 0, raf = 0, last = 0;
+      const resize = () => { w = window.innerWidth; h = window.innerHeight; canvas.width = w; canvas.height = h; };
+      resize();
+      const n = Math.round(Math.min(70, Math.max(30, w / 22)));
+      const flakes = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.4,
+        v: 18 + Math.random() * 34, s: Math.random() * Math.PI * 2, a: 0.35 + Math.random() * 0.55 }));
+      const frame = (t) => {
+        raf = requestAnimationFrame(frame);
+        if (last && t - last < 30) return; // about 30 frames a second are enough for snow
+        const dt = Math.min((t - (last || t)) / 1000, 0.1); last = t;
+        x.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.v * dt; f.s += dt * 0.9; f.x += Math.sin(f.s) * 14 * dt;
+          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+          if (f.x > w + 6) f.x = -6; else if (f.x < -6) f.x = w + 6;
+          x.globalAlpha = f.a; x.fillStyle = "#fff"; x.beginPath(); x.arc(f.x, f.y, f.r, 0, Math.PI * 2); x.fill();
+        }
+      };
+      const vis = () => { cancelAnimationFrame(raf); last = 0; if (!document.hidden) raf = requestAnimationFrame(frame); };
+      vis();
+      window.addEventListener("resize", resize); document.addEventListener("visibilitychange", vis);
+      stop = () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); document.removeEventListener("visibilitychange", vis); canvas.remove(); canvas = null; };
+    };
+
+    const showCap = () => {
+      const foot = document.querySelector(".footer");
+      if (cap || !foot) return;
+      foot.insertAdjacentHTML("beforeend",
+        `<svg class="snowcap cap-foot" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sd-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebf8"/><stop offset="1" stop-color="#a9cbe8"/></linearGradient>
+            <linearGradient id="sd-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eaf3fb"/><stop offset="1" stop-color="#c4dcf1"/></linearGradient>
+          </defs>
+          <path d="M0 26 C72 10 168 10 240 25 C322 11 432 11 514 21 C573 18 651 18 710 23 C784 10 882 10 956 25 C1025 11 1116 11 1185 22 C1281 11 1409 11 1200 23 V60 H0 Z" fill="url(#sd-b)"/>
+          <path d="M0 34 C89 16 209 16 298 32 C372 23 472 23 546 33 C600 20 673 20 727 30 C816 16 936 16 1025 34 C1104 17 1210 17 1200 30 V60 H0 Z" fill="url(#sd-f)"/>
+        </svg>`);
+      cap = foot.querySelector(".snowcap");
+    };
+
+    const apply = () => {
+      const on = wanted();
+      if (on) { startSnow(); showCap(); }
+      else { if (stop) stop(); stop = null; if (cap) cap.remove(); cap = null; }
+      const btn = $("snowBtn");
+      if (btn) {
+        btn.hidden = false;
+        btn.classList.toggle("off", !on);
+        btn.setAttribute("aria-pressed", String(on));
+        btn.title = on ? "Efecto nieve: activado (clic para quitarlo)" : "Efecto nieve: desactivado (clic para ponerlo)";
+        btn.setAttribute("aria-label", btn.title);
+      }
+    };
+    const btn = $("snowBtn");
+    if (btn) btn.addEventListener("click", () => {
+      try { localStorage.setItem(KEY, wanted() ? "off" : "on"); } catch (e) { /* private mode */ }
+      apply();
+    });
+    window.addEventListener("storage", (e) => { if (e.key === KEY) apply(); });
+    apply();
   }
 })();

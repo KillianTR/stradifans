@@ -2,7 +2,7 @@
 
 Unofficial fan hub for the Spanish sim racing streamer [Stradi](https://www.twitch.tv/stradi): live status, live chat, chat meter, clip roulette, glossary, soundboard, lore timeline and more. The site itself is in Spanish.
 
-Created by Vznum - v1.38.5 - https://stradifans.vercel.app
+Created by Vznum - v1.39.0 - https://stradifans.vercel.app
 
 ## Structure
 
@@ -17,7 +17,7 @@ Created by Vznum - v1.38.5 - https://stradifans.vercel.app
 - `garaje/tracker-directos/`, `tracker.js`, `tracker-data.js` - stream tracker: every stream day since April 2020
 - `styles.css` - design (brand colors in `:root`)
 - `data.js` - **all the content**: lore, glossary, sounds, timeline, FAQ, links, clip tiers
-- `common.js` - shared header, menu, footer, live badge, birthday banner
+- `common.js` - shared header, menu, footer, live badge, birthday banner, Christmas snow (1 Dec - 6 Jan, can be switched off)
 - `chat.js` - read-only Twitch chat client (anonymous IRC over WebSocket) with Twitch + 7TV emotes
 - `meter.js` - chat word/emote counter
 - `app.js` - page logic (each block runs only on the page that has its elements)
