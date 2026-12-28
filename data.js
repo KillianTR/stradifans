@@ -6,10 +6,10 @@
    ========================================================================== */
 
 window.SITE = {
-  version: "1.39.0",
+  version: "1.39.1",
   author: "KillianTR",
-  authorUrl: "https://killiantr.vercel.app",
-  authorX: "VznumR6", // X/Twitter handle shown in the footer (e.g. "KillianTR"); empty = link to authorUrl
+  authorUrl: "https://killiantr.dev",
+  authorX: "", // X/Twitter handle shown in the footer (e.g. "VznumR6"); empty = the author name links to authorUrl
   twitchUser: "stradi",
   twitchId: "178443161",
 
