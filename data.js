@@ -6,7 +6,7 @@
    ========================================================================== */
 
 window.SITE = {
-  version: "1.39.1",
+  version: "1.39.2",
   author: "KillianTR",
   authorUrl: "https://killiantr.dev",
   authorX: "", // X/Twitter handle shown in the footer (e.g. "VznumR6"); empty = the author name links to authorUrl
@@ -301,7 +301,8 @@ window.SITE = {
     "Fuera de coñas, mi coche está tocado, tiene daños, que tenía 25s de opcionales",
     "Hacemos este offtrack pero es por ruedas frías",
     "La junta de la trócola está destrozada.",
-    "Es que si me centro en lo del micro, me arrastro por la pista."
+    "Es que si me centro en lo del micro, me arrastro por la pista.",
+    "No tengo nada de ruedas, sobre todo en la parte final del circuito."
   ],
 
   /* Soundboard: put mp3 files in /sounds. Only sounds with a "file" are shown. "key": keyboard shortcut. */
