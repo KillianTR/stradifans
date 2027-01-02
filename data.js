@@ -6,7 +6,7 @@
    ========================================================================== */
 
 window.SITE = {
-  version: "1.39.3",
+  version: "1.39.4",
   author: "KillianTR",
   authorUrl: "https://killiantr.dev",
   authorX: "", // X/Twitter handle shown in the footer (e.g. "VznumR6"); empty = the author name links to authorUrl
@@ -303,7 +303,8 @@ window.SITE = {
     "La junta de la trócola está destrozada.",
     "Es que si me centro en lo del micro, me arrastro por la pista.",
     "No tengo nada de ruedas, sobre todo en la parte final del circuito.",
-    "¡Mirad el coche! ¡Si va sacando chispas! ¡Va rozando el fondo plano y no corre! ¡Así no puedo correr!"
+    "¡Mirad el coche! ¡Si va sacando chispas! ¡Va rozando el fondo plano y no corre! ¡Así no puedo correr!",
+    "55... Es que madre mía, está el reparto súper adelante, coño. Este coche no sé por qué tiene el reparto tan adelante... ¡55! ¡Ni que fuésemos subidos a una plancha!"
   ],
 
   /* Soundboard: put mp3 files in /sounds. Only sounds with a "file" are shown. "key": keyboard shortcut. */
